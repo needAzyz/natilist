@@ -4,35 +4,35 @@ const CONFIG = {
   priceLabel: "one-time",
   placeholderPrices: false,
   groups: [
-    { id:"pm", icon:"box", title:"Product management", desc:"Your products, stock and expiration dates.",
+    { id:"pm", icon:"box", title:"Gestion des produits",
       features:[
-        { id:"catalog", title:"Product catalog", price:20, desc:"Add, organize and find all your products.",
-          items:["Add, edit and delete products","Add product photos and information","Search and filter products","Import and export product lists"] },
-        { id:"categories", title:"Categories", price:10, desc:"Group products by category. Requires Product catalog (20 TND)." },
-        { id:"codes", title:"Barcodes & QR codes", price:30, desc:"Scan product barcodes and generate QR codes.",
-          items:["Scan product barcodes","Generate QR codes for products"] },
-        { id:"ai", title:"Camera product recognition", price:200, optionalForDiscount:true, desc:"Identify products with the camera. Optional for the 10% category discount." },
-        { id:"stock", title:"Stock management", price:10, desc:"A clear view of what is in stock.",
-          items:["Track stock quantities","Record incoming and outgoing stock","Automatic available quantities","Identify low-stock products","Set minimum stock quantities","View stock movement history","Adjust quantities when necessary","Track stock value"] },
-        { id:"expiry", title:"Expiration & batch management", price:10, desc:"Control batches and avoid expired products.",
-          items:["Record production and expiration dates","Manage several batches of one product","View products approaching expiration","Get alerts before expiration","Identify expired products","Separate expired products from available stock","FEFO handling (first expired, first out)","Track wasted products and quantities","View expiration dates in a calendar"] }
+        { id:"catalog", title:"Catalogue de produits", price:20, desc:"Ajoutez, organisez et retrouvez vos produits.",
+          items:["Ajout, modification et suppression","Photos et fiches produits","Recherche et filtres","Import et export du catalogue"] },
+        { id:"categories", title:"Catégories", price:10, desc:"Regroupez les produits par catégorie. Nécessite le catalogue (20 TND)." },
+        { id:"codes", title:"Codes-barres et QR codes", price:30, desc:"Scannez les codes-barres et générez des QR codes.",
+          items:["Lecture des codes-barres","Création de QR codes par produit"] },
+        { id:"ai", title:"Reconnaissance des produits par caméra (IA)", price:200, optionalForDiscount:true, desc:"Cette option est facultative pour obtenir la remise de 10 %." },
+        { id:"stock", title:"Gestion des stocks", price:10, desc:"Suivez les quantités disponibles.",
+          items:["Suivi des quantités","Entrées et sorties","Calcul du stock disponible","Alertes de stock faible","Seuils minimums","Historique des mouvements","Ajustement des quantités","Valeur du stock"] },
+        { id:"expiry", title:"Gestion des lots et des dates de péremption", price:10, desc:"Suivez les lots et évitez les pertes.",
+          items:["Dates de production et de péremption","Plusieurs lots par produit","Produits bientôt périmés","Alertes avant échéance","Repérage des produits périmés","Exclusion du stock périmé","Priorité aux lots qui expirent en premier (FEFO)","Suivi des pertes","Calendrier des échéances"] }
       ] },
-    { id:"notif", icon:"bell", title:"Notifications", desc:"Choose how your team gets notified.",
+    { id:"notif", icon:"bell", title:"Notifications",
       features:[
-        { id:"notif-app", title:"Application notifications", price:10, desc:"Receive notifications directly inside the application." },
-        { id:"notif-ext", title:"External notifications", price:10, desc:"Receive notifications through third-party services such as email and WhatsApp." }
+        { id:"notif-app", title:"Notifications dans l’application", price:10, desc:"Recevez les alertes dans Natistat." },
+        { id:"notif-ext", title:"Notifications externes", price:10, desc:"Recevez les alertes par e-mail ou WhatsApp." }
       ] },
-    { id:"users", icon:"users", title:"Profile", desc:"Manage users, permissions and language.",
+    { id:"users", icon:"users", title:"Profil",
       features:[
-        { id:"users", title:"User accounts", price:20, desc:"Create and manage multiple user accounts." },
-        { id:"roles", title:"Roles & permissions", price:40, desc:"Assign roles and control what each employee can access or modify.",
-          items:["Assign roles to employees","Control what each user can access or modify","Manage permissions for different employees"] },
-        { id:"language", title:"Multiple languages", price:10, desc:"Switch between English, French and Arabic in Profile." }
+        { id:"users", title:"Comptes utilisateurs", price:20, desc:"Créez et gérez les comptes de votre équipe." },
+        { id:"roles", title:"Rôles et autorisations", price:40, desc:"Définissez les droits de chaque membre.",
+          items:["Attribution des rôles","Droits de consultation et de modification","Gestion des accès individuels"] },
+        { id:"language", title:"Prise en charge de plusieurs langues", price:10, desc:"Choisissez le français, l’anglais ou l’arabe dans le profil." }
       ] },
-    { id:"dash", icon:"chart", title:"Dashboard", desc:"An overview of your inventory at a glance.",
+    { id:"dash", icon:"chart", title:"Tableau de bord",
       features:[
-        { id:"dashboard", title:"Dashboard", price:30, desc:"Important business information in one place.",
-          items:["Total products","Current stock overview","Products approaching expiration","Expired products","Low-stock products","Stock statistics and visual charts"] }
+        { id:"dashboard", title:"Tableau de bord", price:30, desc:"Consultez vos indicateurs en un coup d’œil.",
+          items:["Nombre de produits","État du stock","Produits bientôt périmés","Produits périmés","Stocks faibles","Statistiques et graphiques"] }
       ] }
   ]
 };
@@ -41,7 +41,7 @@ function pricing(sel){
   const sum=features=>features.reduce((s,f)=>s+f.price,0);
   const subtotal=sum(units.filter(f=>sel.has(f.id)));
   const full=sel.size===units.length;
-  const discounts=full?[{title:'Full app (20%)',amount:subtotal/5}]:CONFIG.groups
+  const discounts=full?[{title:'Application complète (20 %)',amount:subtotal/5}]:CONFIG.groups
     .filter(g=>g.features.every(f=>f.optionalForDiscount||sel.has(f.id)))
     .map(g=>({id:g.id,title:`${g.title} (10%)`,amount:sum(g.features.filter(f=>sel.has(f.id)))/10}));
   const savings=discounts.reduce((s,d)=>s+d.amount,0);

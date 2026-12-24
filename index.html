@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="fr" data-theme="light">
 <head>
 <meta charset="utf-8">
-<title>Natistat – Build Your App</title>
+<title>Natistat – Configurez votre application</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23788aff' d='M3 8 16 1 29 8 16 15Z'/%3E%3Cpath fill='%234c52e5' d='M2 10 15 17V31L2 24Z'/%3E%3Cpath fill='%233138ae' d='M17 17 30 10V24L17 31Z'/%3E%3C/svg%3E">
 <meta name="claude:search" content="Interactive app builder for an inventory management product. Visitors tick features and watch a phone mockup fill up with a fake dairy-shop app, while an estimated price updates live. Clean SaaS look with a light phone preview next to a checkbox feature list.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -256,32 +256,23 @@ button:active{transform:scale(.96)}.drawer{box-shadow:0 20px 55px #36369337}
 </style>
 <main class="preview-quote">
   <h1>Natistat</h1>
-  <h2>Full app · 12 features</h2>
-  <section>
-    <div>Product management, including AI <strong>280 TND</strong></div>
-    <div>Notifications <strong>20 TND</strong></div>
-    <div>Profile and languages <strong>70 TND</strong></div>
-    <div>Dashboard <strong>30 TND</strong></div>
-    <div class="discount">Full app discount (20%) <strong>−80 TND</strong></div>
-    <div>Estimated total <strong>320 TND</strong></div>
-  </section>
-  <p><b>This is a read-only preview.</b> Reply to the sender to confirm this quote or request changes.</p>
-  <p>To customize and send the quote in the app, open the file in a desktop browser or ask for a web link to open in Safari.</p>
+  <h2>Configurez votre application</h2>
+  <p>Pour choisir les fonctionnalités et copier votre liste, ouvrez <a href="https://needazyz.github.io/natilist/">Natistat dans Safari</a> avec JavaScript activé.</p>
 </main>
 <div class="shell">
-  <header class="brand"><small>Live preview</small></header>
+  <header class="brand"><small>Aperçu en direct</small></header>
   <div class="screen" id="screen">
     <div class="abar" id="abar"></div>
     <div class="pbody" id="pbody"></div>
-    <nav class="tabbar" id="tabbar" aria-label="App tabs"></nav>
-    <button class="fab" id="fab" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>Build</button>
+    <nav class="tabbar" id="tabbar" aria-label="Onglets"></nav>
+    <button class="fab" id="fab" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>Configurer</button>
     <div class="toast" id="toast"></div>
   </div>
-  <aside class="drawer" id="drawer" aria-label="Build your app">
-    <div class="dh"><div><b>Build your app</b></div><button class="btn sm" id="dclose">Done</button></div>
-    <label class="all-row"><input type="checkbox" class="chk" id="allFeatures"><span class="box"></span>Select all<span id="dcount"></span></label>
+  <aside class="drawer" id="drawer" aria-label="Fonctionnalités">
+    <div class="dh"><div><b>Fonctionnalités</b></div><button class="btn sm" id="dclose">Terminé</button></div>
+    <label class="all-row"><input type="checkbox" class="chk" id="allFeatures"><span class="box"></span>Tout sélectionner<span id="dcount"></span></label>
     <div class="db"><div class="list" id="list"></div></div>
-    <div class="df"><div aria-live="polite"><span>Estimated total</span><strong id="dtotal"></strong><span id="savings"></span></div><button class="btn primary" id="reqBtn">Request quote</button></div>
+    <div class="df"><div aria-live="polite"><span>Total estimé</span><strong id="dtotal"></strong><span id="savings"></span></div><button class="btn primary" id="reqBtn">Copier la liste</button></div>
   </aside>
 </div>
 <div class="modal" id="modal" role="dialog" aria-modal="true"><div class="dlg" id="dlg"></div></div>
@@ -323,16 +314,15 @@ const I={
 const svg=(n)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n]}</svg>`;
 const $=(s)=>document.querySelector(s);
 const money=(n)=>`${n.toLocaleString('en-US')} ${CONFIG.currency}`;
-const ph=CONFIG.placeholderPrices;
-const sel=new Set(units.map(f=>f.id));
-const priceHTML=(p)=>`<span class="price">${p?money(p):'Included'}</span>`;
+const sel=new Set();
+const priceHTML=(p)=>`<span class="price">${p?money(p):'Inclus'}</span>`;
 
 function renderList(){
   $("#list").innerHTML=CONFIG.groups.map(g=>`<section class="grp" data-grp="${g.id}">
-    <div class="grp-h"><label><input type="checkbox" class="chk" data-group="${g.id}" aria-label="Select all: ${g.title}"><span class="box"></span></label>
+    <div class="grp-h"><label><input type="checkbox" class="chk" data-group="${g.id}" aria-label="Tout sélectionner : ${g.title}"><span class="box"></span></label>
       <button aria-expanded="false" aria-controls="features-${g.id}">${g.title}<span class="grp-n"></span>${svg('back')}</button></div>
     <div id="features-${g.id}" hidden>
-    ${g.features.map(f=>`<div class="fw"><label class="frow"><input type="checkbox" class="chk" data-id="${f.id}"><span class="box"></span><span class="ft"><b>${f.title}</b><span>${f.desc}</span></span>${priceHTML(f.price)}</label>${f.items?`<details><summary>What’s included (${f.items.length})</summary><ul>${f.items.map(i=>`<li>${i}</li>`).join("")}</ul></details>`:""}</div>`).join("")}
+    ${g.features.map(f=>`<div class="fw"><label class="frow"><input type="checkbox" class="chk" data-id="${f.id}"><span class="box"></span><span class="ft"><b>${f.title}</b><span>${f.desc}</span></span>${priceHTML(f.price)}</label>${f.items?`<details><summary>Détails (${f.items.length})</summary><ul>${f.items.map(i=>`<li>${i}</li>`).join("")}</ul></details>`:""}</div>`).join("")}
     </div></section>`).join("");
 }
 $("#list").addEventListener("click",e=>{
@@ -396,7 +386,7 @@ function content(t){
   if(t==="profile"){
     o.push([["users","roles"],`<div class="me"><div class="sq big">AN</div><div><b>Arij Nahdi</b><span>Admin</span></div></div>`]);
     if(h('language')) o.push([['language'],`<label class="language">Language<select id="language" dir="auto">
-      <option value="en" lang="en">English</option><option value="fr" lang="fr">Français</option><option value="ar" lang="ar">العربية</option>
+      <option value="fr" lang="fr">Français</option><option value="en" lang="en">English</option><option value="ar" lang="ar">العربية</option>
     </select></label>`]);
     if(h("users")) o.push([["users"],`<h4>Team</h4>${[["Arij Nahdi","Admin"],["Karim T.","Manager"],["Nour H.","Staff"]].map(m=>`<div class="row"><div class="sq">${m[0][0]}</div><div class="t"><b>${m[0]}</b></div>${h("roles")?`<span class="tg">${m[1]}</span>`:""}</div>`).join("")}`]);
     if(h("roles")) o.push([["roles"],`<h4>Roles & permissions</h4>${[["Admin","Full access"],["Manager","Edit stock and products"],["Staff","View only"]].map(r=>`<div class="row"><div class="t"><b>${r[0]}</b><span>${r[1]}</span></div></div>`).join("")}`]);
@@ -409,7 +399,7 @@ function alertsContent(){
   if(h("notif-ext")) o.push([["notif-ext"],`<h4>Alerts are sent by</h4><div class="chips plain" style="margin:0"><span>Email</span><span>WhatsApp</span></div>`]);
   return o;
 }
-let language='en';
+let language='fr';
 const labels={
   Language:['Langue','اللغة'],Profile:['Profil','الملف الشخصي'],Owner:['Propriétaire','المالك'],Team:['Équipe','الفريق'],
   Admin:['Administrateur','مسؤول'],Manager:['Gestionnaire','مدير'],Staff:['Employé','موظف'],
@@ -442,7 +432,7 @@ function translate(text){
   return language==='en'?text:text.replace(labelPattern,key=>labels[key][language==='fr'?0:1]);
 }
 function localizePreview(){
-  if(!sel.has('language'))language='en';
+  if(!sel.has('language'))language='fr';
   const screen=$('#screen');screen.lang=language;screen.dir=language==='ar'?'rtl':'ltr';
   if($('#language'))$('#language').value=language;
   if(language==='en')return;
@@ -480,7 +470,7 @@ function renderApp(){
   $("#abar").innerHTML=`<img class="mark" alt="" src="${APP_MARK}"><b>${APP_NAME}</b>${hasN?`<div class="ri ${sel.has("notif-app")?"dot":""} ${shown.has("notif-app")||shown.has("notif-ext")?"":"pop"}" data-alerts role="button" aria-label="Notifications"><svg viewBox="0 0 24 24">${I.bell}</svg></div>`:""}`;
   $("#abar").append(buildButton);
   const bl=alerts?alertsContent():(tab?content(tab):[]);
-  $("#pbody").innerHTML=bl.length?bl.map(b=>`<div class="${P(b[0])}">${b[1]}</div>`).join(""):'<p class="empty-p">No features selected.</p>';
+  $("#pbody").innerHTML=bl.length?bl.map(b=>`<div class="${P(b[0])}">${b[1]}</div>`).join(""):'<p class="empty-p">Sélectionnez des fonctionnalités pour afficher votre aperçu.</p>';
   const tb=$("#tabbar"); tb.classList.toggle("on",present.length>0);
   tb.innerHTML=present.map(t=>`<button data-apptab="${t[0]}" class="${t[0]===tab&&!alerts?'on':''}"><svg viewBox="0 0 24 24">${I[t[2]]}</svg>${t[1]}</button>`).join("");
   localizePreview();
@@ -509,10 +499,11 @@ function update(){
   });
   const n=sel.size;
   syncCheck($('#allFeatures'),n,units.length);
-  $("#dcount").textContent=quote.full?'Full app · −20%':`${n} of ${units.length} selected`;
+  $("#dcount").textContent=quote.full?'Tout · −20 %':`${n} / ${units.length}`;
   $("#dtotal").textContent=money(quote.total);
-  $("#savings").textContent=quote.savings?`You save ${money(quote.savings)}`:'';
+  $("#savings").textContent=quote.savings?`Économie : ${money(quote.savings)}`:'';
   $("#reqBtn").disabled=!n;
+  $("#reqBtn").textContent='Copier la liste';
   renderApp();
 }
 document.addEventListener("change",e=>{const c=e.target.closest(".chk");if(!c)return;const id=c.dataset.id;
@@ -548,38 +539,25 @@ document.addEventListener("click",e=>{
   if(e.target.closest("[data-close]")||e.target.id==="modal") closeModal();
 });
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeModal();setPanel(false);}});
-function openModal(html){$("#dlg").innerHTML=html;$("#modal").classList.add("open");const i=$("#dlg input");if(i)i.focus();}
-function closeModal(){if(!$('#qsend')?.disabled)$("#modal").classList.remove("open");}
-$("#reqBtn").addEventListener("click",()=>{
-  if(!sel.size) return;
-  const rows=units.filter(u=>sel.has(u.id));
-  const quote=pricing(sel);
-  openModal(`<h3>Review your quote</h3>
-  ${rows.map(r=>`<div class="mrow"><span>${r.title}</span><span>${money(r.price)}</span></div>`).join("")}
-  ${quote.savings?`<div class="mrow"><span>Subtotal</span><span>${money(quote.subtotal)}</span></div>`:''}
-  ${quote.discounts.map(d=>`<div class="mrow discount"><span>${d.title}</span><span>−${money(d.amount)}</span></div>`).join('')}
-  <div class="mrow t"><span>Estimated total${ph?' (placeholder)':''}</span><span>${money(quote.total)}</span></div>
-  <p id="shareStatus" role="status">Share this selection with the person who sent you the link.</p>
-  <div class="acts"><button class="btn" data-close>Edit selection</button><button class="btn primary" id="qsend">${navigator.share?'Share quote':'Copy quote'}</button></div>`);
-  const send=$('#qsend'),status=$('#shareStatus');
-  const text=['Natistat · Quote request',...rows.map(r=>`${r.title}: ${money(r.price)}`),
-    ...quote.discounts.map(d=>`${d.title}: −${money(d.amount)}`),`Total: ${money(quote.total)}`].join('\n');
-  send.onclick=async()=>{
-    try{
-      if(navigator.share){await navigator.share({text});return;}
-      await navigator.clipboard.writeText(text);
-      status.textContent='Quote copied. Paste it into your reply.';
-    }catch(error){
-      if(error.name==='AbortError')return;
-      status.textContent='Copy this quote and paste it into your reply:';
-      const manual=document.createElement('textarea');
-      manual.className='in';manual.readOnly=true;manual.value=text;manual.rows=5;
-      manual.setAttribute('aria-label','Quote text');
-      status.append(manual);manual.select();
-    }
-  };
+function closeModal(){$('#modal').classList.remove('open');}
+let copyTimer;
+$('#reqBtn').addEventListener('click',async()=>{
+  if(!sel.size)return;
+  const text=units.filter(f=>sel.has(f.id)).map(f=>`- ${f.title}`).join('\n');
+  try{
+    await navigator.clipboard.writeText(text);
+    $('#reqBtn').textContent='Liste copiée ✓';
+    clearTimeout(copyTimer);
+    copyTimer=setTimeout(()=>$('#reqBtn').textContent='Copier la liste',2400);
+  }catch{
+    $('#dlg').innerHTML=`<h3>Copier la liste</h3><p>Maintenez le doigt sur le texte puis choisissez « Copier ».</p>
+      <textarea readonly class="in" rows="8" aria-label="Fonctionnalités sélectionnées"></textarea>
+      <div class="acts"><button class="btn primary" data-close>Fermer</button></div>`;
+    $('#modal').classList.add('open');
+    const list=$('#dlg textarea');
+    list.value=text;list.focus();list.setSelectionRange(0,text.length);
+  }
 });
-if(ph)$(".df span").textContent="Total · sample prices";
 renderList(); update();
 document.body.classList.add('ready');
 if(matchMedia('(min-width:900px)').matches) setPanel(true);
